@@ -279,13 +279,13 @@ def generate_thumbnails(conn, config):
         
     cursor = conn.cursor()
     # 找出至少包含一个没有缩略图幻灯片的 presentation
-    # 仅为已上架(published)的 PPT 生成缩略图
+    # 不限制 status，确保首次 indexer 运行即可为所有 PPT 生成缩略图
+    # （未上架的 PPT 不会出现在搜索结果中，但缩略图预先生成好，上架后立刻可用）
     cursor.execute('''
         SELECT DISTINCT p.id, p.path 
         FROM presentations p
         JOIN slides s ON p.id = s.presentation_id
         WHERE (s.thumbnail_path IS NULL OR s.thumbnail_path = '')
-        AND p.status = 'published'
     ''')
     presentations_to_process = cursor.fetchall()
 

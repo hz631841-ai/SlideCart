@@ -629,7 +629,25 @@ def publish_presentations(req: PublishRequest, request: Request, user: dict = De
     log_user_action(user["user_id"], "publish", {"presentation_ids": req.presentation_ids, "affected": affected})
     conn.close()
     
-    return {"message": f"成功上架 {affected} 个文档", "affected": affected}
+    # 上架后自动在后台触发缩略图生成（解决上架后缩略图为空的问题）
+    if affected > 0:
+        def _generate_thumbs_background():
+            try:
+                import subprocess
+                import sys
+                indexer_path = os.path.join(os.path.dirname(__file__), 'indexer.py')
+                subprocess.Popen(
+                    [sys.executable, indexer_path],
+                    cwd=os.path.dirname(__file__),
+                    creationflags=subprocess.CREATE_NEW_CONSOLE if os.name == 'nt' else 0
+                )
+            except Exception as e:
+                print(f"自动触发缩略图生成失败: {e}")
+        
+        bg_thread = threading.Thread(target=_generate_thumbs_background, daemon=True)
+        bg_thread.start()
+    
+    return {"message": f"成功上架 {affected} 个文档，缩略图正在后台生成", "affected": affected}
 
 @app.post("/api/admin/unpublish")
 def unpublish_presentations(req: PublishRequest, request: Request, user: dict = Depends(verify_token)):
