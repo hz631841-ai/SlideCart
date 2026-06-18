@@ -1,0 +1,31 @@
+# 数据库文件
+slide_cart.db
+
+# 运行时生成的目录
+output/
+__pycache__/
+
+# 个人配置文件（包含本机路径和白名单手机号）
+config.json
+whitelist.json
+
+# 测试文件
+test*.pptx
+test*.py
+test*.jpg
+merged.pptx
+
+# 调试脚本
+check_*.py
+analyze_*.py
+diagnose_*.py
+fix_*.py
+repair_*.py
+unbind.py
+write_bat*.py
+
+# 会话进度文件
+SESSION_PROGRESS.md
+
+# Windows batch with hardcoded paths
+update_script.bat

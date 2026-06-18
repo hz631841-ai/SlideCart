@@ -1,0 +1,9 @@
+{
+  "scan_directories": [
+    "D:\\我的PPT素材库"
+  ],
+  "exclude_patterns": ["~$*", "*.tmp"],
+  "thumbnail_size": [960, 540],
+  "output_directory": "output",
+  "db_path": "slide_cart.db"
+}
